@@ -23,7 +23,6 @@ export interface Persona {
   nome: string;
   apresenta_se_como: string;
   empresa: string;
-  representa: string;
   cargo: string;
   tom: {
     tratamento: string;

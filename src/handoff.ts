@@ -1,6 +1,6 @@
 import { chatwoot } from './chatwoot.js';
 import { env } from './env.js';
-import { vendedores } from './config.js';
+import { persona, vendedores } from './config.js';
 import type { Estado } from './state.js';
 import { TAG_ATENDIMENTO_IA, semEtiqueta } from './etiquetas.js';
 
@@ -33,7 +33,7 @@ export function montarResumo(
     .join('\n');
 
   return [
-    '*Repasse do Alex*',
+    `*Repasse do ${persona.nome}*`,
     telefone ? `- Telefone: ${telefone}` : null,
     linhas,
     `- Motivo do repasse: ${motivo}`,

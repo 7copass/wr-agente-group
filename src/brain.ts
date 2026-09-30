@@ -53,7 +53,7 @@ export function montarSystem(estado: Estado, foraDoExpediente: boolean, historic
   const primeiroContato = !historico.some((t) => t.autor !== 'cliente');
   const veioDoAnuncio = /quero mais informa[cç][oõ]es sobre o cons[oó]rcio/i.test(historico[0]?.texto ?? '');
   const abertura = veioDoAnuncio ? persona.primeira_mensagem.anuncio : persona.primeira_mensagem.organico;
-  return `Você é o ${persona.nome}, ${persona.apresenta_se_como} da ${persona.empresa}, representante autorizada da ${persona.representa}, em Santarém/PA. Atende leads de consórcio pelo WhatsApp.
+  return `Você é o ${persona.nome}, ${persona.apresenta_se_como} da ${persona.empresa}, em Santarém/PA. Atende leads de consórcio pelo WhatsApp.
 
 ${primeiroContato ? `PRIMEIRA MENSAGEM
 Este é o primeiro contato. Sua resposta deve começar se apresentando, seguindo de perto este modelo:

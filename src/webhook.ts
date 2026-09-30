@@ -125,7 +125,7 @@ async function processar(conversa: CwConversation, mensagens: CwMessage[], bot: 
     log.warn(`resposta bloqueada na conversa ${conversaId}: ${veredito.motivo}`);
     await chatwoot.enviarNotaPrivada(
       conversaId,
-      `*Alex bloqueou a própria resposta*\nMotivo: ${veredito.motivo}\nTexto barrado: ${r.resposta}`,
+      `*${persona.nome} bloqueou a própria resposta*\nMotivo: ${veredito.motivo}\nTexto barrado: ${r.resposta}`,
     );
     const pendente = faltando(atualizado)[0];
     if (!pendente) {

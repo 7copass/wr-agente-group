@@ -4,6 +4,7 @@
  * Com WEBHOOK_URL definido, também cria o bot Alex (sem inbox) e o webhook da conta.
  */
 import { env } from '../src/env.js';
+import { persona } from '../src/config.js';
 
 const base = `${env.chatwoot.url}/api/v1/accounts/${env.chatwoot.accountId}`;
 const headers = { 'content-type': 'application/json', api_access_token: env.chatwoot.apiToken };
@@ -83,15 +84,15 @@ async function main() {
     // como "pendente", escondendo leads reais dos vendedores. Nunca mexer no bot 25.
     type Bot = { id: number; name: string; access_token?: string };
     const bots = await api<Bot[]>('/agent_bots');
-    let alex = bots.find((b) => b.name === 'Alex');
+    let alex = bots.find((b) => b.name === persona.nome);
     if (!alex) {
       alex = await api<Bot>('/agent_bots', {
         method: 'POST',
-        body: JSON.stringify({ name: 'Alex', description: 'Assistente virtual WR Representações' }),
+        body: JSON.stringify({ name: persona.nome, description: `Assistente virtual ${persona.empresa}` }),
       });
-      console.log(`agent_bot Alex (${alex.id}): criado, sem inbox`);
+      console.log(`agent_bot ${persona.nome} (${alex.id}): criado, sem inbox`);
     } else {
-      console.log(`agent_bot Alex (${alex.id}): já existe`);
+      console.log(`agent_bot ${persona.nome} (${alex.id}): já existe`);
     }
     if (alex.access_token) console.log(`CHATWOOT_BOT_TOKEN=${alex.access_token}`);
 
