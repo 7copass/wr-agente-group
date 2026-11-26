@@ -1,20 +1,26 @@
 # ÚNICA fonte de valores que o agente pode citar (seção 4.3).
 # Qualquer número em R$ que não esteja aqui é BLOQUEADO pelo guardrail antes de sair.
 #
-# PENDÊNCIA (Wallace): confirmar se as linhas seguem vigentes e até quando.
+# ATENÇÃO: esta tabela veio do briefing de AGOSTO/2026 e está desatualizada.
+# Em 26/11 o Wallace avisou que a menor parcela agora é R$ 632,52 e que a de R$ 454,93
+# (50 mil em 100x) saiu de linha — o agente chegou a oferecê-la a uma cliente no dia 25/11.
+# As linhas abaixo do piso são descartadas no carregamento (src/config.ts).
+#
+# PENDÊNCIA (Wallace): mandar a tabela atual COMPLETA. As linhas restantes são de agosto e
+# provavelmente também mudaram — enquanto não vierem, o agente pode citar valor velho.
 # PENDÊNCIA: a tabela diz 80k/80x = R$ 1.032,50 mas as conversas citam R$ 1.132,50. Confirmar.
 # PENDÊNCIA: existe 120.000 em 100x? Só veio a linha de 80x.
 vigencia: "«a confirmar»"
-piso_parcela: null            # "defina o piso real" ficou vazio no briefing
+
+# Menor parcela que ainda existe. Qualquer plano abaixo disso é ignorado.
+piso_parcela: 632.52
 lance_embutido_max_pct: 25
 
 planos:
   - credito: 50000
     prazo: 80
     parcela: 645.32
-  - credito: 50000
-    prazo: 100
-    parcela: 454.93
+  # 50.000 em 100x (R$ 454,93) saiu de linha em nov/2026 — abaixo do piso, não é mais ofertado.
   - credito: 80000
     prazo: 80
     parcela: 1032.50

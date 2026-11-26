@@ -60,7 +60,19 @@ const dir = path.join(process.cwd(), 'config');
 const load = <T>(name: string): T => YAML.parse(fs.readFileSync(path.join(dir, name), 'utf8')) as T;
 
 export const persona = load<Persona>('persona.yaml');
-export const ofertas = load<Ofertas>('ofertas.yaml');
+const ofertasBrutas = load<Ofertas>('ofertas.yaml');
+
+/**
+ * O piso é a menor parcela que ainda existe na prática. Plano abaixo dele saiu de linha, então
+ * é descartado já no carregamento: assim o prompt não o oferece E o guardrail não o autoriza,
+ * sem depender de alguém lembrar de apagar a linha nos dois lugares.
+ */
+export const ofertas: Ofertas = {
+  ...ofertasBrutas,
+  planos: ofertasBrutas.piso_parcela
+    ? ofertasBrutas.planos.filter((p) => p.parcela >= ofertasBrutas.piso_parcela!)
+    : ofertasBrutas.planos,
+};
 export const limites = load<Limites>('limites.yaml');
 export const vendedores = load<Vendedores>('vendedores.yaml');
 export const faq = load<Faq>('faq.yaml');

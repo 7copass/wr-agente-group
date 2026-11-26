@@ -76,3 +76,10 @@ test('"R$ 10 mil" vale 10000, não 10 (falso positivo que barrava resposta boa)'
   assert.ok(ok('Com R$ 10 mil de entrada dá para usar como lance.', [10000]), 'cliente citou 10 mil: pode ecoar');
   assert.ok(ok('A carta de R$ 80 mil sai em 100x de R$ 727,89.'), 'R$ 80 mil é o crédito de 80.000 da tabela');
 });
+
+test('parcela abaixo do piso não é autorizada (saiu de linha)', () => {
+  const comPiso: Ofertas = { ...ofertas, piso_parcela: 632.52, planos: ofertas.planos.filter((p) => p.parcela >= 632.52) };
+  const v = verificarSaida('Fica em 100x de R$ 454,93.', comPiso, limites);
+  assert.equal(v.ok, false, 'a parcela que saiu de linha deve ser barrada');
+  assert.ok(verificarSaida('Fica em 80x de R$ 1.032,50.', comPiso, limites).ok, 'plano acima do piso segue valendo');
+});
