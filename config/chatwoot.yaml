@@ -1,0 +1,11 @@
+# Inboxes que o agente atende.
+#
+# Ficava só na variável CHATWOOT_INBOX_IDS da Vercel, mas mudar variável lá exige redeploy
+# manual e já travou a operação duas vezes. Aqui basta commitar: o deploy sai sozinho.
+# Se esta lista ficar vazia, o código volta a usar CHATWOOT_INBOX_IDS.
+#
+# 43 = WhastApp 001 (número antigo)
+# 65 = WhatsApp 002 (número reconectado em 27/11, onde os leads estão chegando)
+inboxes:
+  - 43
+  - 65

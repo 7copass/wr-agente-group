@@ -51,6 +51,11 @@ export interface Vendedores {
   followup: { janela_inicio: string; janela_fim: string; tentativas_min: number[] };
 }
 
+export interface ConfigChatwoot {
+  /** Ids das inboxes que o agente atende. Vazio = usa CHATWOOT_INBOX_IDS. */
+  inboxes: number[];
+}
+
 export interface Faq {
   empresa: Record<string, string>;
   categorias: { nome: string; itens: { pergunta: string; resposta: string }[] }[];
@@ -76,3 +81,4 @@ export const ofertas: Ofertas = {
 export const limites = load<Limites>('limites.yaml');
 export const vendedores = load<Vendedores>('vendedores.yaml');
 export const faq = load<Faq>('faq.yaml');
+export const chatwootConfig = load<ConfigChatwoot>('chatwoot.yaml');

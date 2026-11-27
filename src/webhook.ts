@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { env } from './env.js';
 import { chatwoot, type CwConversation, type CwMessage } from './chatwoot.js';
-import { ofertas, limites, persona } from './config.js';
+import { ofertas, limites, persona, chatwootConfig } from './config.js';
 import { CAMPOS, faltando, lerEstado, prontoParaHandoff, type Estado } from './state.js';
 import { responder } from './brain.js';
 import { verificarSaida, valoresCitadosPelo } from './guardrails.js';
@@ -29,6 +29,12 @@ const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Se um humano falou com o cliente neste intervalo, ele está no comando: o Alex não retoma. */
 const MINUTOS_DE_RESPEITO_AO_HUMANO = 30;
+
+/** Inboxes atendidas: o arquivo manda; a variável de ambiente é só reserva. */
+export const inboxesAtendidas = (): string[] => {
+  const doArquivo = (chatwootConfig.inboxes ?? []).map(String);
+  return doArquivo.length ? doArquivo : env.chatwoot.inboxIds;
+};
 
 const identidadeDoBot = async (): Promise<IdentidadeBot> => ({
   id: await chatwoot.identificarBot(),
@@ -164,7 +170,7 @@ export async function tratarEvento(evento: Record<string, any>): Promise<void> {
   const conversaId = Number(evento.conversation?.id);
   if (!conversaId) return;
 
-  const inboxes = env.chatwoot.inboxIds;
+  const inboxes = inboxesAtendidas();
   const inboxDoEvento = String(evento.conversation?.inbox_id ?? evento.inbox?.id ?? '');
   if (inboxes.length && !inboxes.includes(inboxDoEvento)) return;
 
