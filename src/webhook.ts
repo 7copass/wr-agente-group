@@ -18,6 +18,7 @@ import {
   ehReinicio,
   ehSaida,
   humanoFalouNosUltimos,
+  jaRespondeuDepoisDoCliente,
   turnoDe,
   type IdentidadeBot,
   type Turno,
@@ -67,6 +68,11 @@ async function reiniciar(conversaId: number): Promise<void> {
 async function processar(conversa: CwConversation, mensagens: CwMessage[], bot: IdentidadeBot): Promise<void> {
   const conversaId = conversa.id;
   const estado = lerEstado(conversa);
+
+  if (jaRespondeuDepoisDoCliente(mensagens, bot)) {
+    log.info(`conversa ${conversaId} ignorada: já respondemos a última mensagem do cliente`);
+    return;
+  }
 
   const turnos = mensagens.map((m) => turnoDe(m, bot)).filter((t): t is Turno => t !== null);
   const historico = desdeUltimoReinicio(turnos).slice(-30);

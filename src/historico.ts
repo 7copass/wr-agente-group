@@ -66,3 +66,24 @@ export function desdeUltimoReinicio(turnos: Turno[]): Turno[] {
   while (inicio < turnos.length && turnos[inicio].autor === 'alex') inicio += 1;
   return turnos.slice(inicio);
 }
+
+/**
+ * O nosso bot já falou depois da última mensagem do cliente?
+ *
+ * Rede de segurança contra resposta duplicada: se o mesmo evento for entregue duas vezes
+ * (webhook repetido, reentrega do Chatwoot), a segunda execução vê que a resposta já existe
+ * e não responde de novo. Não cobre o caso de as duas chegarem no mesmo instante, porque aí
+ * ambas leem a conversa antes de qualquer resposta existir — para isso seria preciso uma
+ * trava de verdade, que exige banco.
+ */
+export function jaRespondeuDepoisDoCliente(mensagens: CwMessage[], bot: IdentidadeBot): boolean {
+  const publicas = mensagens.filter((m) => !m.private);
+  let ultimaDoCliente = -1;
+  publicas.forEach((m, i) => {
+    if (ehEntrada(m.message_type)) ultimaDoCliente = i;
+  });
+  if (ultimaDoCliente === -1) return false;
+  return publicas
+    .slice(ultimaDoCliente + 1)
+    .some((m) => ehSaida(m.message_type) && ehNossoBot(m.sender, bot));
+}

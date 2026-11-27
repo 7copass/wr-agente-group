@@ -5,6 +5,7 @@ import {
   ehMensagemDeAnuncio,
   ehNossoBot,
   humanoFalouNosUltimos,
+  jaRespondeuDepoisDoCliente,
   turnoDe,
   type IdentidadeBot,
   type Turno,
@@ -71,4 +72,37 @@ test('humanoFalouNosUltimos ignora o nosso bot e respeita a janela', () => {
   const comHumano = [...msgs, { id: 3, content: 'eu assumo', message_type: 1, created_at: agora - 120, sender: { type: 'agent_bot', id: 25 } }];
   assert.ok(humanoFalouNosUltimos(comHumano, ALEX, 30, agora), 'humano falou há 2 min');
   assert.equal(humanoFalouNosUltimos(comHumano, ALEX, 1, agora), false, 'humano falou fora da janela de 1 min');
+});
+
+test('não responde de novo se o bot já respondeu depois da última mensagem do cliente', () => {
+  const msgs = [
+    { id: 1, content: 'Oi oi', message_type: 0, created_at: 100 },
+    { id: 2, content: 'Olá! Sou o Wallace', message_type: 1, created_at: 101, sender: { type: 'agent_bot', id: 36 } },
+  ];
+  assert.ok(jaRespondeuDepoisDoCliente(msgs, ALEX), 'já respondeu: a segunda entrega deve ser ignorada');
+});
+
+test('responde quando o cliente falou por último', () => {
+  const msgs = [
+    { id: 1, content: 'Oi', message_type: 0, created_at: 100 },
+    { id: 2, content: 'Olá!', message_type: 1, created_at: 101, sender: { type: 'agent_bot', id: 36 } },
+    { id: 3, content: 'quero a strada', message_type: 0, created_at: 102 },
+  ];
+  assert.equal(jaRespondeuDepoisDoCliente(msgs, ALEX), false);
+});
+
+test('resposta de humano depois do cliente não conta como resposta nossa', () => {
+  const msgs = [
+    { id: 1, content: 'Oi', message_type: 0, created_at: 100 },
+    { id: 2, content: 'eu assumo', message_type: 1, created_at: 101, sender: { type: 'agent_bot', id: 25 } },
+  ];
+  assert.equal(jaRespondeuDepoisDoCliente(msgs, ALEX), false);
+});
+
+test('nota privada nossa não conta como resposta ao cliente', () => {
+  const msgs = [
+    { id: 1, content: 'Oi', message_type: 0, created_at: 100 },
+    { id: 2, content: 'resumo', message_type: 1, created_at: 101, private: true, sender: { type: 'agent_bot', id: 36 } },
+  ];
+  assert.equal(jaRespondeuDepoisDoCliente(msgs, ALEX), false);
 });
